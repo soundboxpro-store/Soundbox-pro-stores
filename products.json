@@ -1,12 +1,92 @@
 [
-  {"id":"chop-life","title":"Chop Life","genre":"Instrumental","price":30000,"preview":"audio/previews/chop-life-preview.mp3","cover":"covers/Chop Life Prod By P Kay.png","description":"Produced by P Kay."},
-  {"id":"closer","title":"Closer","genre":"Instrumental","price":30000,"preview":"audio/previews/closer-preview.mp3","cover":"covers/default-cover.svg","description":"Produced by P Kay."},
-  {"id":"gbedu","title":"Gbedu","genre":"Instrumental","price":30000,"preview":"audio/previews/gbedu-preview.mp3","cover":"covers/Gbedu Prod By P Kay.jpg","description":"Produced by P Kay."},
-  {"id":"jara","title":"Jara","genre":"Instrumental","price":30000,"preview":"audio/previews/jara-preview.mp3","cover":"covers/Jara Prod By P Kay.jpg","description":"Produced by P Kay."},
-  {"id":"nofilter","title":"NoFilter","genre":"Instrumental","price":30000,"preview":"audio/previews/nofilter-preview.mp3","cover":"covers/NoFilter Prod By P Kay.jpg","description":"Produced by P Kay."},
-  {"id":"overdose","title":"Overdose","genre":"Instrumental","price":30000,"preview":"audio/previews/overdose-preview.mp3","cover":"covers/default-cover.svg","description":"Produced by P Kay."},
-  {"id":"paradise","title":"Paradise","genre":"Instrumental","price":30000,"preview":"audio/previews/paradise-preview.mp3","cover":"covers/default-cover.svg","description":"Produced by P Kay."},
-  {"id":"sabi","title":"Sabi","genre":"Instrumental","price":30000,"preview":"audio/previews/sabi-preview.mp3","cover":"covers/default-cover.svg","description":"Produced by P Kay."},
-  {"id":"sensation","title":"Sensation","genre":"Instrumental","price":30000,"preview":"audio/previews/sensation-preview.mp3","cover":"covers/Sensation Prod By P Kay.jpg","description":"Produced by P Kay."},
-  {"id":"shakara","title":"Shakara","genre":"Instrumental","price":30000,"preview":"audio/previews/shakara-preview.mp3","cover":"covers/default-cover.svg","description":"Produced by P Kay."}
+  {
+    "id": "chop-life",
+    "title": "Chop Life",
+    "genre": "Instrumental",
+    "price": 30000,
+    "preview": "audio/previews/chop-life-preview.mp3",
+    "cover": "covers/Chop Life Prod By P Kay.png",
+    "description": "Produced by P Kay."
+  },
+  {
+    "id": "closer",
+    "title": "Closer",
+    "genre": "Instrumental",
+    "price": 30000,
+    "preview": "audio/previews/closer-preview.mp3",
+    "cover": "covers/Closer Prod By P Kay (1).jpg",
+    "description": "Produced by P Kay."
+  },
+  {
+    "id": "gbedu",
+    "title": "Gbedu",
+    "genre": "Instrumental",
+    "price": 30000,
+    "preview": "audio/previews/gbedu-preview.mp3",
+    "cover": "covers/Gbedu Prod By P Kay.jpg",
+    "description": "Produced by P Kay."
+  },
+  {
+    "id": "jara",
+    "title": "Jara",
+    "genre": "Instrumental",
+    "price": 30000,
+    "preview": "audio/previews/jara-preview.mp3",
+    "cover": "covers/Jara Prod By P Kay.jpg",
+    "description": "Produced by P Kay."
+  },
+  {
+    "id": "nofilter",
+    "title": "NoFilter",
+    "genre": "Instrumental",
+    "price": 30000,
+    "preview": "audio/previews/nofilter-preview.mp3",
+    "cover": "covers/NoFilter Prod By P Kay.jpg",
+    "description": "Produced by P Kay."
+  },
+  {
+    "id": "overdose",
+    "title": "Overdose",
+    "genre": "Instrumental",
+    "price": 30000,
+    "preview": "audio/previews/overdose-preview.mp3",
+    "cover": "covers/Overdose Prod By P Kay.jpg",
+    "description": "Produced by P Kay."
+  },
+  {
+    "id": "paradise",
+    "title": "Paradise",
+    "genre": "Instrumental",
+    "price": 30000,
+    "preview": "audio/previews/paradise-preview.mp3",
+    "cover": "covers/Paradise Prod By P Kay.jpg",
+    "description": "Produced by P Kay."
+  },
+  {
+    "id": "sabi",
+    "title": "Sabi",
+    "genre": "Instrumental",
+    "price": 30000,
+    "preview": "audio/previews/sabi-preview.mp3",
+    "cover": "covers/Sabi Prod By P Kay.jpg",
+    "description": "Produced by P Kay."
+  },
+  {
+    "id": "sensation",
+    "title": "Sensation",
+    "genre": "Instrumental",
+    "price": 30000,
+    "preview": "audio/previews/sensation-preview.mp3",
+    "cover": "covers/Sensation Prod By P Kay.jpg",
+    "description": "Produced by P Kay."
+  },
+  {
+    "id": "shakara",
+    "title": "Shakara",
+    "genre": "Instrumental",
+    "price": 30000,
+    "preview": "audio/previews/shakara-preview.mp3",
+    "cover": "covers/Shakara Prod By P Kay.jpg",
+    "description": "Produced by P Kay."
+  }
 ]
