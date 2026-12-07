@@ -1,0 +1,64 @@
+name: Create protected 40-second beat previews
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'audio/**.mp3'
+      - '*.mp3'
+      - '.github/workflows/build-previews.yml'
+permissions:
+  contents: write
+jobs:
+  make-previews:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Trim previews and remove full masters from current branch
+        run: |
+          mkdir -p audio/previews
+          make_preview() {
+            src="$1"; slug="$2"
+            if [ -f "$src" ]; then
+              ffmpeg -hide_banner -loglevel error -y -i "$src" -t 40 -vn -codec:a libmp3lame -q:a 4 "audio/previews/${slug}-preview.mp3"
+              rm "$src"
+            fi
+          }
+          make_preview "ChopLife Prod By P Kay.mp3" "chop-life"
+          make_preview "audio/Closer Prod By P Kay.mp3" "closer"
+          make_preview "audio/Gbedu Prod By P Kay.mp3" "gbedu"
+          make_preview "audio/Jara Prod By P Kay.mp3" "jara"
+          make_preview "audio/NoFilter Prod By P Kay.mp3" "nofilter"
+          make_preview "audio/Overdose Prod By P Kay.mp3" "overdose"
+          make_preview "audio/Paradise Prod By P Kay.mp3" "paradise"
+          make_preview "audio/Sabi Prod By P Kay.mp3" "sabi"
+          make_preview "audio/Sensation - Prod by P Kay.mp3" "sensation"
+          make_preview "audio/Shakara Prod By P Kay.mp3" "shakara"
+          cat > products.json <<'JSON'
+          [
+            {"id":"chop-life","title":"Chop Life","genre":"Instrumental","price":30000,"preview":"audio/previews/chop-life-preview.mp3","cover":"covers/Chop Life Prod By P Kay.png","description":"Produced by P Kay."},
+            {"id":"closer","title":"Closer","genre":"Instrumental","price":30000,"preview":"audio/previews/closer-preview.mp3","cover":"covers/default-cover.svg","description":"Produced by P Kay."},
+            {"id":"gbedu","title":"Gbedu","genre":"Instrumental","price":30000,"preview":"audio/previews/gbedu-preview.mp3","cover":"covers/Gbedu Prod By P Kay.jpg","description":"Produced by P Kay."},
+            {"id":"jara","title":"Jara","genre":"Instrumental","price":30000,"preview":"audio/previews/jara-preview.mp3","cover":"covers/Jara Prod By P Kay.jpg","description":"Produced by P Kay."},
+            {"id":"nofilter","title":"NoFilter","genre":"Instrumental","price":30000,"preview":"audio/previews/nofilter-preview.mp3","cover":"covers/NoFilter Prod By P Kay.jpg","description":"Produced by P Kay."},
+            {"id":"overdose","title":"Overdose","genre":"Instrumental","price":30000,"preview":"audio/previews/overdose-preview.mp3","cover":"covers/default-cover.svg","description":"Produced by P Kay."},
+            {"id":"paradise","title":"Paradise","genre":"Instrumental","price":30000,"preview":"audio/previews/paradise-preview.mp3","cover":"covers/default-cover.svg","description":"Produced by P Kay."},
+            {"id":"sabi","title":"Sabi","genre":"Instrumental","price":30000,"preview":"audio/previews/sabi-preview.mp3","cover":"covers/default-cover.svg","description":"Produced by P Kay."},
+            {"id":"sensation","title":"Sensation","genre":"Instrumental","price":30000,"preview":"audio/previews/sensation-preview.mp3","cover":"covers/Sensation Prod By P Kay.jpg","description":"Produced by P Kay."},
+            {"id":"shakara","title":"Shakara","genre":"Instrumental","price":30000,"preview":"audio/previews/shakara-preview.mp3","cover":"covers/default-cover.svg","description":"Produced by P Kay."}
+          ]
+          JSON
+      - name: Commit generated previews and catalogue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Create 40-second beat previews and publish catalogue"
+            git push
+          fi
