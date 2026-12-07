@@ -1,0 +1,1 @@
+Place short MP3 preview files in this folder and reference them from products.json. Do not upload full-quality masters here; files in this folder are publicly accessible.
